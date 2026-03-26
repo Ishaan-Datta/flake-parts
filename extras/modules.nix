@@ -14,16 +14,10 @@ let
     if class == "generic" then
       module: module
     else
-      module:
-      # By returning a function, it will be accepted as a full-on module despite
-      # a submodule having shorthandOnlyDefinesConfig = true, which is the
-      # `types.submodule` default.
-      # https://github.com/hercules-ci/flake-parts/issues/326
-      { ... }:
-      {
-        # TODO: set key?
+      module: rec {
         _class = class;
         _file = "${toString moduleLocation}#modules.${escapeNixIdentifier class}.${escapeNixIdentifier moduleName}";
+        key = _file;
         imports = [ module ];
       };
 in
